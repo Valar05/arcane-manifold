@@ -1,0 +1,330 @@
+[gd_scene load_steps=17 format=3 uid="uid://bi08ntda2fqs4"]
+
+[ext_resource type="Shader" uid="uid://b561tm3ng0amr" path="res://scripts/Distortion.gdshader" id="1_an8k4"]
+[ext_resource type="Script" uid="uid://bwv1x4iijb5d1" path="res://scripts/projectile.gd" id="1_colbu"]
+[ext_resource type="AudioStream" uid="uid://bb5qiucgifvqe" path="res://audio/blast_explosion.ogg" id="2_54l1q"]
+[ext_resource type="Texture2D" uid="uid://cq13j0aj2blti" path="res://models/textures/Blast_normal_flat.png" id="2_pkkkt"]
+[ext_resource type="ArrayMesh" uid="uid://2p4stc3r5x38" path="res://models/Blast.obj" id="3_colbu"]
+[ext_resource type="ArrayMesh" uid="uid://djp5uiih2q2xr" path="res://models/Impact.obj" id="5_colbu"]
+
+[sub_resource type="Gradient" id="Gradient_54l1q"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ayae1"]
+gradient = SubResource("Gradient_54l1q")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_54l1q"]
+render_priority = 0
+shader = ExtResource("1_an8k4")
+shader_parameter/slash_tex = SubResource("GradientTexture1D_ayae1")
+shader_parameter/normal_map = ExtResource("2_pkkkt")
+shader_parameter/phase = 0.0
+shader_parameter/motion_span = 1.0
+shader_parameter/direction = 1.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0.5)
+shader_parameter/tint = Vector3(1, 1, 1)
+shader_parameter/strength = 0.0
+shader_parameter/fade = 0.0
+shader_parameter/refract_strength = 6.325
+shader_parameter/normal_tiling = 6.0
+shader_parameter/refract_mix = 3.98
+shader_parameter/tint_mul = 1.0
+shader_parameter/tint_fill = 0.0
+shader_parameter/show_uv = false
+shader_parameter/show_mask = false
+shader_parameter/alpha = 1.0
+
+[sub_resource type="Gradient" id="Gradient_ayae1"]
+offsets = PackedFloat32Array(0, 0.959016)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jpbp3"]
+gradient = SubResource("Gradient_ayae1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i67vt"]
+render_priority = 0
+shader = ExtResource("1_an8k4")
+shader_parameter/slash_tex = SubResource("GradientTexture1D_jpbp3")
+shader_parameter/normal_map = ExtResource("2_pkkkt")
+shader_parameter/phase = 0.0
+shader_parameter/motion_span = 1.0
+shader_parameter/direction = 1.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0.5)
+shader_parameter/tint = Vector3(1, 1, 1)
+shader_parameter/strength = 24.12
+shader_parameter/fade = 0.0
+shader_parameter/refract_strength = 5.22
+shader_parameter/normal_tiling = 1.0
+shader_parameter/refract_mix = 21.44
+shader_parameter/tint_mul = 1.0
+shader_parameter/tint_fill = 0.0
+shader_parameter/show_uv = false
+shader_parameter/show_mask = false
+shader_parameter/alpha = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_54l1q"]
+radius = 2.0
+
+[sub_resource type="Animation" id="Animation_i67vt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blast:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5, 0.5, 0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Blast:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.114546, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Blast:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.125617, 0, -0.486444)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Blast:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Impact:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Impact:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.205, 0.205, 0.205)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Impact:material_override:shader_parameter/alpha")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Impact:material_override:shader_parameter/strength")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Impact:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.114546, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jpbp3"]
+resource_name = "impact"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blast:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5, 0.5, 0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Blast:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.114546, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Blast:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.125617, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Blast:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Impact:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Impact:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.156667, 1),
+"transitions": PackedFloat32Array(0.5, 2, 1),
+"update": 0,
+"values": [Vector3(0.11, 0.11, 0.11), Vector3(0.22, 0.22, 0.22), Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Impact:material_override:shader_parameter/alpha")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.433333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Impact:material_override:shader_parameter/strength")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.466667),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Impact:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.114546, 0), Vector3(0, 6.28319, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qwarc"]
+_data = {
+&"RESET": SubResource("Animation_i67vt"),
+&"impact": SubResource("Animation_jpbp3")
+}
+
+[node name="Blast" type="Node3D"]
+script = ExtResource("1_colbu")
+
+[node name="Blast" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.496723, 0, 0.0571478, 0, 0.5, 0, -0.0571478, 0, 0.496723, -0.125617, 0, -0.486444)
+material_override = SubResource("ShaderMaterial_54l1q")
+material_overlay = SubResource("ShaderMaterial_i67vt")
+mesh = ExtResource("3_colbu")
+
+[node name="Impact" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.203657, 0, 0.0234306, 0, 0.205, 0, -0.0234306, 0, 0.203657, 0, 0, 0)
+visible = false
+material_override = SubResource("ShaderMaterial_54l1q")
+material_overlay = SubResource("ShaderMaterial_i67vt")
+mesh = ExtResource("5_colbu")
+
+[node name="Area3D" type="Area3D" parent="Impact"]
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Impact/Area3D"]
+shape = SubResource("SphereShape3D_54l1q")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_qwarc")
+}
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_54l1q")
+bus = &"Sfx"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

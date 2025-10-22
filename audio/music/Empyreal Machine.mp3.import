@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://o25al0rrerrg"
+path="res://.godot/imported/Empyreal Machine.mp3-a96b15f50572a62021bc12456e8c6df9.mp3str"
+
+[deps]
+
+source_file="res://audio/music/Empyreal Machine.mp3"
+dest_files=["res://.godot/imported/Empyreal Machine.mp3-a96b15f50572a62021bc12456e8c6df9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

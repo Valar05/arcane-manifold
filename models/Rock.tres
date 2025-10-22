@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://dx61umn5qkrog"]
+
+[ext_resource type="Shader" uid="uid://do8qq3olo7kgk" path="res://models/triplanar.gdshader" id="1_u8dtd"]
+[ext_resource type="Texture2D" uid="uid://datui2imr303i" path="res://models/Asteroid_albedo.png" id="2_jxxfk"]
+[ext_resource type="Texture2D" uid="uid://dl6tkv2b78nvc" path="res://models/Asteroid_normal.png" id="3_kgbe4"]
+[ext_resource type="Texture2D" uid="uid://17u11168brsy" path="res://models/asteroid_roughness.png" id="4_ljt5f"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_u8dtd")
+shader_parameter/albedo_tex = ExtResource("2_jxxfk")
+shader_parameter/normal_tex = ExtResource("3_kgbe4")
+shader_parameter/roughness_tex = ExtResource("4_ljt5f")
+shader_parameter/meters_per_repeat = 5.0
+shader_parameter/sharpness = 4.0
+shader_parameter/normal_strength = 1.0
+shader_parameter/roughness_base = 0.65
+shader_parameter/roughness_influence = 0.75
+shader_parameter/specular_strength = 0.5
+shader_parameter/mapping_mode = 1
+shader_parameter/uv_offset = Vector3(0, 0, 0)

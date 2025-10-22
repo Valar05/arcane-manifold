@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3 uid="uid://bgnl7er3egqv7"]
+
+[ext_resource type="Texture2D" uid="uid://draf8cd6xisqm" path="res://models/Forgeborn_texture_0.png" id="1_l3gbs"]
+[ext_resource type="Texture2D" uid="uid://sduw1ldcyuej" path="res://models/textures/Crimson_Sentinel_1015191650_texture_metallic.png" id="2_vf6qx"]
+[ext_resource type="Texture2D" uid="uid://dxapgvn66ln8l" path="res://models/textures/Crimson_Sentinel_1015191650_texture_normal.png" id="3_b32xc"]
+[ext_resource type="Texture2D" uid="uid://daqli6ar0rsaj" path="res://models/textures/Steampunk_Wanderer_0819125239_texture_roughness.png" id="4_msnbv"]
+
+[resource]
+resource_name = "Material_1"
+cull_mode = 2
+albedo_texture = ExtResource("1_l3gbs")
+metallic = 1.0
+metallic_texture = ExtResource("2_vf6qx")
+roughness_texture = ExtResource("4_msnbv")
+emission_texture = ExtResource("1_l3gbs")
+normal_enabled = true
+normal_texture = ExtResource("3_b32xc")

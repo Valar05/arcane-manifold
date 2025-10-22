@@ -1,0 +1,153 @@
+[gd_scene load_steps=24 format=3 uid="uid://li6vq0nfttst"]
+
+[ext_resource type="PackedScene" uid="uid://jc5hsjs4bvhq" path="res://scenes/Player.tscn" id="1_elqb8"]
+[ext_resource type="Texture2D" uid="uid://chomxciqdnthb" path="res://sprites/skybox.png" id="1_nxtc6"]
+[ext_resource type="Script" uid="uid://cixp67t2jv5gp" path="res://scenes/game_manager.gd" id="2_nxtc6"]
+[ext_resource type="Script" uid="uid://i36nahyc315p" path="res://scripts/joystick.gd" id="2_rvslj"]
+[ext_resource type="Script" uid="uid://dnsuc5pi515g8" path="res://scenes/pause_button.gd" id="3_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://bnkjrynxbpv3i" path="res://scenes/Firesolder.tscn" id="3_c01mt"]
+[ext_resource type="Material" uid="uid://dx61umn5qkrog" path="res://models/Rock.tres" id="5_vcsgt"]
+[ext_resource type="Script" uid="uid://dwfxqbxp070ws" path="res://scenes/track_holder.gd" id="8_jlsqs"]
+[ext_resource type="AudioStream" uid="uid://cgvy7qcoi2v4i" path="res://audio/music/Arcane Manifold instrumental v1.mp3" id="9_bb450"]
+[ext_resource type="AudioStream" uid="uid://so8e276gp0rj" path="res://audio/music/Arcane Manifold instrumental v2.mp3" id="10_nfivy"]
+[ext_resource type="AudioStream" uid="uid://bb2iue20tklar" path="res://audio/music/Bolt of Eternity (1).mp3" id="11_1nqs0"]
+[ext_resource type="AudioStream" uid="uid://dvg23bo1np6n1" path="res://audio/music/Bolt of Eternity.mp3" id="12_1iba3"]
+[ext_resource type="AudioStream" uid="uid://kio6bwqbtn8o" path="res://audio/music/Crimson Fracture (1).mp3" id="13_yxlcp"]
+[ext_resource type="AudioStream" uid="uid://mat4ybo30u3f" path="res://audio/music/Crimson Fracture.mp3" id="14_ebg2g"]
+[ext_resource type="AudioStream" uid="uid://uy0am74oshel" path="res://audio/music/Empyreal Machine (1).mp3" id="15_2ofn6"]
+[ext_resource type="AudioStream" uid="uid://o25al0rrerrg" path="res://audio/music/Empyreal Machine.mp3" id="16_xa025"]
+[ext_resource type="AudioStream" uid="uid://ea4ee5dwegr0" path="res://audio/music/The Eclipse War (1).mp3" id="17_36rkl"]
+[ext_resource type="AudioStream" uid="uid://8axb4g36xwtc" path="res://audio/music/The Eclipse War.mp3" id="18_fs0b5"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_jlsqs"]
+panorama = ExtResource("1_nxtc6")
+
+[sub_resource type="Sky" id="Sky_q8u5g"]
+sky_material = SubResource("PanoramaSkyMaterial_jlsqs")
+
+[sub_resource type="Environment" id="Environment_elqb8"]
+background_mode = 2
+sky = SubResource("Sky_q8u5g")
+ambient_light_source = 3
+ambient_light_color = Color(0.347817, 0.347817, 0.347817, 1)
+glow_enabled = true
+glow_intensity = 1.5
+glow_strength = 1.48
+glow_hdr_threshold = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_rarhs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vcsgt"]
+size = Vector3(50, 1, 50)
+
+[node name="Main" type="WorldEnvironment" node_paths=PackedStringArray("player")]
+environment = SubResource("Environment_elqb8")
+script = ExtResource("2_nxtc6")
+melee_enemy = ExtResource("3_c01mt")
+player = NodePath("Player")
+
+[node name="Player" parent="." instance=ExtResource("1_elqb8")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.599974, 0.80002, 0, -0.80002, -0.599974, 0, 3.72901, 0)
+
+[node name="DPad" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_rvslj")
+max_distance = 300.0
+return_speed = 12.0
+
+[node name="base" type="Node2D" parent="DPad"]
+
+[node name="JoystickPip" type="Node2D" parent="DPad/base"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="PauseButton" type="Button" parent="CanvasLayer"]
+offset_left = 40.0
+offset_top = 15.0
+offset_right = 48.0
+offset_bottom = 23.0
+script = ExtResource("3_0bbpv")
+
+[node name="LoadingLabel" type="RichTextLabel" parent="CanvasLayer"]
+offset_left = 1036.0
+offset_top = 232.0
+offset_right = 1983.0
+offset_bottom = 641.0
+theme_override_font_sizes/normal_font_size = 200
+text = "LOADING"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(49.9997, -0.000399024, 0.166431, 0.0200301, 1, -0.0237187, -0.166421, 0.000475703, 49.9997, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_rarhs")
+surface_material_override/0 = ExtResource("5_vcsgt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_vcsgt")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(49.9997, -0.000399024, 0.166431, 0.0200301, 1, -0.0237187, -0.166421, 0.000475703, 49.9997, 0, 22.7703, 0)
+mesh = SubResource("BoxMesh_rarhs")
+surface_material_override/0 = ExtResource("5_vcsgt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_vcsgt")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0200279, 1, -0.0237187, -49.9997, 0.000398981, -0.166431, -0.166421, 0.000475703, 49.9997, 18.3052, 9.29982, 0)
+mesh = SubResource("BoxMesh_rarhs")
+surface_material_override/0 = ExtResource("5_vcsgt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D3/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_vcsgt")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0200279, 1, -0.0237187, -49.9997, 0.000398981, -0.166431, -0.166421, 0.000475703, 49.9997, -19.6559, 9.29982, 0)
+mesh = SubResource("BoxMesh_rarhs")
+surface_material_override/0 = ExtResource("5_vcsgt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D4/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_vcsgt")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.166421, -0.000475747, -49.9997, -49.9997, 0.000398981, -0.166431, 0.020028, 1, -0.0237209, 0.823259, 9.29982, -18.8448)
+mesh = SubResource("BoxMesh_rarhs")
+surface_material_override/0 = ExtResource("5_vcsgt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D5"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D5/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_vcsgt")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.166421, -0.000475747, -49.9997, -49.9997, 0.000398981, -0.166431, 0.020028, 1, -0.0237209, 0.823259, 9.29982, 18.6878)
+mesh = SubResource("BoxMesh_rarhs")
+surface_material_override/0 = ExtResource("5_vcsgt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D6"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D6/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_vcsgt")
+
+[node name="TrackHolder" type="Node3D" parent="."]
+script = ExtResource("8_jlsqs")
+tracks = Array[AudioStream]([ExtResource("9_bb450"), ExtResource("10_nfivy"), ExtResource("11_1nqs0"), ExtResource("12_1iba3"), ExtResource("13_yxlcp"), ExtResource("14_ebg2g"), ExtResource("15_2ofn6"), ExtResource("16_xa025"), ExtResource("17_36rkl"), ExtResource("18_fs0b5")])

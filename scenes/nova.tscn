@@ -1,0 +1,186 @@
+[gd_scene load_steps=11 format=3 uid="uid://dnt8i8bdts1ov"]
+
+[ext_resource type="Script" uid="uid://dfrl63epq7swg" path="res://scenes/nova.gd" id="1_3n4l6"]
+[ext_resource type="Shader" uid="uid://b561tm3ng0amr" path="res://scripts/Distortion.gdshader" id="1_5a6bo"]
+[ext_resource type="Texture2D" uid="uid://6ofaear6ffsu" path="res://models/textures/nova_normal (1).png" id="2_3n4l6"]
+[ext_resource type="Texture2D" uid="uid://baqqvlthhe0t1" path="res://models/textures/nova.png" id="3_47fbj"]
+[ext_resource type="ArrayMesh" uid="uid://br4v00is83c3r" path="res://models/Nova.obj" id="4_vu3cn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekxcx"]
+render_priority = 0
+shader = ExtResource("1_5a6bo")
+shader_parameter/slash_tex = ExtResource("3_47fbj")
+shader_parameter/normal_map = ExtResource("2_3n4l6")
+shader_parameter/phase = 0.0
+shader_parameter/motion_span = 1.0
+shader_parameter/direction = 1.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0.5)
+shader_parameter/tint = Vector3(1, 1, 1)
+shader_parameter/strength = 23.36
+shader_parameter/fade = 0.0
+shader_parameter/refract_strength = 14.245
+shader_parameter/normal_tiling = 0.0
+shader_parameter/refract_mix = 4.4
+shader_parameter/tint_mul = 1.0
+shader_parameter/tint_fill = 0.075
+shader_parameter/show_uv = false
+shader_parameter/show_mask = false
+shader_parameter/alpha = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_47fbj"]
+height = 0.178223
+radius = 1.07568
+
+[sub_resource type="Animation" id="Animation_vlq5k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Nova:material_override:shader_parameter/alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Nova:material_override:shader_parameter/tint_fill")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.075]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Nova:material_override:shader_parameter/phase")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Nova:material_override:shader_parameter/motion_span")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Nova:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hd5df"]
+resource_name = "nova"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Nova:material_override:shader_parameter/alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19984, 0.4),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Nova:material_override:shader_parameter/tint_fill")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.33]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Nova:material_override:shader_parameter/phase")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Nova:material_override:shader_parameter/motion_span")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Nova:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(3, 5, 3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xod2g"]
+_data = {
+&"RESET": SubResource("Animation_vlq5k"),
+&"nova": SubResource("Animation_hd5df")
+}
+
+[node name="Nova" type="Node3D"]
+script = ExtResource("1_3n4l6")
+
+[node name="Nova" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, -1.50996e-07, 0, -1, 0, 1.22358, 0)
+material_override = SubResource("ShaderMaterial_ekxcx")
+mesh = ExtResource("4_vu3cn")
+
+[node name="Area3D" type="Area3D" parent="Nova"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nova/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00317383, 0)
+shape = SubResource("CylinderShape3D_47fbj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_xod2g")
+}
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

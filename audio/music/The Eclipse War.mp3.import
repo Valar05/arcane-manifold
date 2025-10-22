@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://8axb4g36xwtc"
+path="res://.godot/imported/The Eclipse War.mp3-7afffd3cce90196674b735385f86697d.mp3str"
+
+[deps]
+
+source_file="res://audio/music/The Eclipse War.mp3"
+dest_files=["res://.godot/imported/The Eclipse War.mp3-7afffd3cce90196674b735385f86697d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

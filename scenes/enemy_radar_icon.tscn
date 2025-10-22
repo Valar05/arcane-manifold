@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://calskbaqst87s"]
+
+[ext_resource type="Texture2D" uid="uid://87rj1reiv4q5" path="res://sprites/Enemy_radar_sprite.png" id="1_til2u"]
+
+[node name="EnemyRadarIcon" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="EnemyRadarSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("1_til2u")

@@ -1,0 +1,32 @@
+[
+    {
+        "damage": 10,
+        "frames": 40,
+        "active_frame": 8,
+        "transition_frame": 13
+    },
+        {
+        "damage": 10,
+        "frames": 40,
+        "active_frame": 8,
+        "transition_frame": 13
+    },
+        {
+        "damage": 10,
+        "frames": 40,
+        "active_frame": 6,
+        "transition_frame": 13
+    },
+        {
+        "damage": 10,
+        "frames": 40,
+        "active_frame": 4,
+        "transition_frame": 13
+    },
+        {
+        "damage": 15,
+        "frames": 40,
+        "active_frame": 5,
+        "transition_frame": 35
+    }
+]

@@ -1,0 +1,208 @@
+[
+	{
+		"name": "proj_damage",
+		"description": "Increase shot damage by 2",
+		"values": [
+			{
+				"name": "proj_damage",
+				"value": 2.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "fire_rate",
+		"description": "Increase shot rate by 20%",
+		"values": [
+			{
+				"name": "fire_rate",
+				"value": 0.8,
+				"op": "mul"
+			}
+		]
+	},
+	{
+		"name": "fire_rate2",
+		"description": "Increase shot rate by 40%",
+		"values": [
+			{
+				"name": "fire_rate",
+				"value": 0.6,
+				"op": "mul"
+			},
+			{
+				"name": "proj_spread",
+				"value": 3.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "more_projectiles",
+		"description": "Increase projectiles shot by 1 and spread by 7 degrees",
+		"values": [
+			{
+				"name": "total_projectiles",
+				"value": 1.0,
+				"op": "add"
+			},
+			{
+				"name": "proj_spread",
+				"value": 5.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "proj_speed",
+		"description": "Increase projectiles speed by 5 meters per second",
+		"values": [
+			{
+				"name": "proj_speed",
+				"value": 5.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "initial_damage",
+		"description": "Shots fired from pressing the fire button deal 3 extra damage",
+		"values": [
+			{
+				"name": "initial_damage",
+				"value": 3.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "progressive_speed",
+		"description": "When holding the fire button, each shot is 10% faster than the last",
+		"values": [
+			{
+				"name": "progressive_speed",
+				"value": 0.85,
+				"op": "mul"
+			}
+		]
+	},
+	{
+		"name": "shield",
+		"description": "Every 30 seconds, gain a shield that blocks the next hit",
+		"values": [
+			{
+				"name": "shield_max",
+				"value": 1.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "nova_size",
+		"description": "Nova size increasd by 150%",
+		"values": [
+			{
+				"name": "nova_size",
+				"value": 1.5,
+				"op": "mul"
+			}
+		]
+	},
+	{
+		"name": "max_block",
+		"description": "Increase max block by 5",
+		"values": [
+			{
+				"name": "max_block",
+				"value": 5.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "explosion_damage",
+		"description": "Increase explosion damage by 50% of shot damage",
+		"values": [
+			{
+				"name": "explosion_ratio",
+				"value": 0.5,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "explosion_radius",
+		"description": "Increase explosion damage by 25% of shot damage, radius by 100%, and slow shot speed by 3 meters per second",
+		"values": [
+			{
+				"name": "explosion_ratio",
+				"value": 0.25,
+				"op": "add"
+			},
+			{
+				"name": "explosion_radius",
+				"value": 1.0,
+				"op": "add"
+			},
+			{
+				"name": "proj_speed",
+				"value": -3.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "homing_strength",
+		"description": "Adds 10% homing power to your projectiles",
+		"values": [
+			{
+				"name": "homing_strength",
+				"value": 0.1,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "suction_radius",
+		"description": "Increase suction radius by 5",
+		"values": [
+			{
+				"name": "suction_radius",
+				"value": 5.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "combined_fire",
+		"description": "Increase shot rate by 10% and shot damage by 1",
+		"values": [
+			{
+				"name": "fire_rate",
+				"value": 0.9,
+				"op": "mul"
+			},
+			{
+				"name": "proj_damage",
+				"value": 1.0,
+				"op": "add"
+			}
+		]
+	},
+	{
+		"name": "missile_launcher",
+		"description": "Increase homing by 20% and decrease projectile speed by 2 meters per second",
+		"values": [
+			{
+				"name": "homing_strength",
+				"value": 0.2,
+				"op": "add"
+			},
+			{
+				"name": "proj_speed",
+				"value": -2.0,
+				"op": "add"
+			}
+		]
+	}
+]

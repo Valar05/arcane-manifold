@@ -1,0 +1,46 @@
+[gd_scene load_steps=9 format=3 uid="uid://cxflhj6f8hffk"]
+
+[ext_resource type="Texture2D" uid="uid://cy41o735aoxyl" path="res://sprites/Splatter.png" id="1_bauxg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gf8v"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_bauxg")
+emission_enabled = true
+emission = Color(0.791589, 0.426351, 7.70092e-07, 1)
+emission_energy_multiplier = 4.91
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_uw5l4"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hoa2a"]
+gradient = SubResource("Gradient_uw5l4")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_in4w7"]
+_limits = [0.0, 2.5, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 5.77937, 0, 0, Vector2(0.34058, 1.96629), -1.4096, -1.4096, 0, 0, Vector2(0.985507, 0.05618), -7.02598, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_jhlvm"]
+curve = SubResource("Curve_in4w7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wy6jk"]
+angle_min = -589.1
+angle_max = -589.1
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_jhlvm")
+color_ramp = SubResource("GradientTexture1D_hoa2a")
+
+[sub_resource type="QuadMesh" id="QuadMesh_thseb"]
+
+[node name="Splatter" type="GPUParticles3D"]
+material_override = SubResource("StandardMaterial3D_4gf8v")
+emitting = false
+amount = 1
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_wy6jk")
+draw_pass_1 = SubResource("QuadMesh_thseb")

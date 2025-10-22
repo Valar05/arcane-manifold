@@ -1,0 +1,101 @@
+[gd_scene load_steps=14 format=3 uid="uid://bnkjrynxbpv3i"]
+
+[ext_resource type="Script" uid="uid://dv357cux3sgmk" path="res://scenes/melee_enemy.gd" id="1_2ouew"]
+[ext_resource type="PackedScene" uid="uid://cxflhj6f8hffk" path="res://scenes/splatter.tscn" id="2_6qugk"]
+[ext_resource type="PackedScene" uid="uid://cvttd2nvob5u8" path="res://models/Firesolder.glb" id="2_mjf0v"]
+[ext_resource type="AudioStream" uid="uid://cpfnbxnjtccpy" path="res://audio/clang.ogg" id="3_8cko1"]
+[ext_resource type="Shader" uid="uid://c81fs01hvriw8" path="res://scenes/Enemy.gdshader" id="3_mjf0v"]
+[ext_resource type="Texture2D" uid="uid://dnsx07nrmquwd" path="res://models/textures/Inferno_Sentinel_1017213351_texture.png" id="4_dwfru"]
+[ext_resource type="PackedScene" uid="uid://df0g6sbctu7vd" path="res://scenes/xp_orb.tscn" id="4_un380"]
+[ext_resource type="Texture2D" uid="uid://txew00ypuj0p" path="res://models/textures/Inferno_Sentinel_1017213351_texture_metallic.png" id="5_6qugk"]
+[ext_resource type="Texture2D" uid="uid://cjej2mv78l5pm" path="res://models/textures/Inferno_Sentinel_1017213351_texture_normal.png" id="6_8cko1"]
+[ext_resource type="Texture2D" uid="uid://csxj5btan48n3" path="res://models/textures/Inferno_Sentinel_1017213351_texture_roughness.png" id="7_un380"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_65qsg"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_mjf0v")
+shader_parameter/albedo_tex = ExtResource("4_dwfru")
+shader_parameter/roughness_tex = ExtResource("7_un380")
+shader_parameter/metallic_tex = ExtResource("5_6qugk")
+shader_parameter/normal_tex = ExtResource("6_8cko1")
+shader_parameter/emission_color = Color(1, 0.44, 0.44, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/progress = 0.0
+shader_parameter/voronoi_scale = 10.0
+shader_parameter/edge_width = 0.1
+shader_parameter/glow_color = Color(1, 0.3, 0, 1)
+shader_parameter/glow_intensity = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/albedo_tint = Vector3(1, 1, 1)
+shader_parameter/albedo_mul = 1.0
+shader_parameter/roughness_mul = 1.0
+shader_parameter/metallic_mul = 1.0
+shader_parameter/normal_strength = 1.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2ouew"]
+height = 1.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dwfru"]
+
+[node name="Firesolder" type="CharacterBody3D"]
+script = ExtResource("1_2ouew")
+blood_spatter = ExtResource("2_6qugk")
+impact_sound = ExtResource("3_8cko1")
+xp_orb = ExtResource("4_un380")
+
+[node name="Firesolder" parent="." instance=ExtResource("2_mjf0v")]
+
+[node name="Skeleton3D" parent="Firesolder/Armature" index="0"]
+bones/1/position = Vector3(-0.34691, 101.548, 6.00046)
+bones/1/rotation = Quaternion(0.06467, 0.043781, 0.043781, 0.995984)
+bones/2/rotation = Quaternion(0.982376, -0.0324561, -0.174352, 0.0590312)
+bones/3/rotation = Quaternion(0.265013, 0.0263194, -0.0502314, 0.962576)
+bones/4/rotation = Quaternion(-0.219632, 0.114372, 0.00827324, 0.96882)
+bones/5/position = Vector3(5.06728e-06, 12.969, -1.07135e-05)
+bones/6/position = Vector3(-11.2687, -8.22413, 0.337527)
+bones/6/rotation = Quaternion(0.962079, -0.0507231, 0.25649, 0.0777407)
+bones/7/position = Vector3(-1.30829e-06, 37.1364, 3.96096e-07)
+bones/7/rotation = Quaternion(0.280448, -0.022694, 0.0548247, 0.958034)
+bones/8/rotation = Quaternion(-0.220738, -0.0920997, -0.00246389, 0.970972)
+bones/9/position = Vector3(-9.21465e-07, 13.7355, -8.93333e-07)
+bones/10/rotation = Quaternion(-0.21007, -0.0342873, -0.0532423, 0.975633)
+bones/11/position = Vector3(2.88755e-08, 10.6083, -4.62181e-06)
+bones/11/rotation = Quaternion(-0.0692325, -0.000399502, -0.000452857, 0.9976)
+bones/12/rotation = Quaternion(-0.0907715, -0.000670516, -0.0001782, 0.995872)
+bones/13/position = Vector3(3.97037, 5.82756, -0.256098)
+bones/13/rotation = Quaternion(0.524186, 0.576167, -0.461185, 0.424935)
+bones/14/position = Vector3(-1.45164e-06, 16.062, -1.0988e-05)
+bones/14/rotation = Quaternion(0.461652, -0.150339, 0.341413, 0.804806)
+bones/15/position = Vector3(2.37469e-08, 27.747, -7.85266e-07)
+bones/15/rotation = Quaternion(0.00335477, 0.249701, 0.243774, 0.93713)
+bones/16/position = Vector3(2.87673e-06, 24.7635, 1.22975e-06)
+bones/16/rotation = Quaternion(-0.187392, 0.175959, 0.184474, 0.948626)
+bones/17/position = Vector3(-4.02437, 5.79881, -0.355602)
+bones/17/rotation = Quaternion(-0.523268, 0.577, -0.467184, -0.418331)
+bones/18/position = Vector3(-1.54756e-06, 16.0669, 4.19622e-06)
+bones/18/rotation = Quaternion(0.465828, 0.14751, -0.33739, 0.80462)
+bones/19/position = Vector3(1.03702e-05, 27.4555, 6.48755e-06)
+bones/19/rotation = Quaternion(-0.0118766, -0.244277, -0.245363, 0.938075)
+bones/20/position = Vector3(-5.218e-09, 24.022, -3.64841e-07)
+bones/20/rotation = Quaternion(-0.155451, -0.196445, -0.185061, 0.950261)
+bones/21/position = Vector3(0.054005, 6.75834, 0.61172)
+bones/22/rotation = Quaternion(0.3444, -0.000138342, 0.00479574, 0.938811)
+
+[node name="char1" parent="Firesolder/Armature/Skeleton3D" index="0"]
+material_override = SubResource("ShaderMaterial_65qsg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_2ouew")
+
+[node name="Hitbox" type="Area3D" parent="."]
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.944212, 0.717497)
+shape = SubResource("BoxShape3D_dwfru")
+
+[editable path="Firesolder"]
